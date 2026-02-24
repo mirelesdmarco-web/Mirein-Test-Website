@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mirein Development — Precision-Built Attainable Housing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0C0C0C',
+            'midnight-mid': '#161616',
+            charcoal: '#1a1a1a',
+            'charcoal-mid': '#2A2A2A',
+            steel: '#8A9098',
+            'steel-light': '#C8C8C8',
+            'steel-bright': '#D8D8D8',
+            'steel-deep': '#5A6A7A',
+            cream: '#F4F4F4',
+          },
+          fontFamily: {
+            display: ['Rajdhani', 'sans-serif'],
+            ui: ['Montserrat', 'sans-serif'],
+            body: ['"Open Sans"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    /* Grain texture */
+    .grain { position: relative; }
+    .grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: overlay;
+    }
+
+    /* Steel gradient text */
+    .steel-text {
+      background: linear-gradient(135deg, #E8E8E8 0%, #C8C8C8 40%, #8A9098 70%, #C8C8C8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #0C0C0C; }
+    ::-webkit-scrollbar-thumb { background: #8A9098; border-radius: 3px; }
+
+    /* Nav underline animation */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: #8A9098;
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after { width: 100%; }
+
+    /* Card hover — project */
+    .project-card {
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.4s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 64px rgba(12,12,12,0.5), 0 8px 24px rgba(0,0,0,0.45) !important;
+    }
+
+    /* Pillar card hover */
+    .pillar-card {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .pillar-card:hover { transform: translateY(-5px); }
+
+    /* Testimonial card hover */
+    .testimonial-card {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .testimonial-card:hover { transform: translateY(-5px); }
+
+    /* Button primary — Mirein steel */
+    .btn-primary {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.25s ease,
+                  background-color 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background-color: #E8E8E8 !important;
+      box-shadow: 0 10px 28px rgba(138,144,152,0.35) !important;
+    }
+    .btn-primary:active { transform: translateY(0) scale(0.97); }
+    .btn-primary:focus-visible { outline: 2px solid #8A9098; outline-offset: 3px; }
+
+    /* Button outline */
+    .btn-outline {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.2s ease;
+    }
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      background-color: rgba(138,144,152,0.08) !important;
+    }
+    .btn-outline:active { transform: translateY(0) scale(0.97); }
+    .btn-outline:focus-visible { outline: 2px solid #8A9098; outline-offset: 3px; }
+
+    /* Step circle pulse on parent hover */
+    .step-item:hover .step-circle {
+      box-shadow: 0 0 0 8px rgba(138,144,152,0.12), 0 4px 20px rgba(12,12,12,0.25);
+    }
+    .step-circle {
+      transition: box-shadow 0.3s ease;
+    }
+
+    /* Input / Textarea / Select */
+    .form-field {
+      width: 100%;
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(138,144,152,0.25);
+      border-radius: 2px;
+      padding: 0.875rem 1rem;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.9rem;
+      color: #F4F4F4;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-field::placeholder { color: rgba(244,244,244,0.3); }
+    .form-field:focus {
+      outline: none;
+      border-color: #C8C8C8;
+      box-shadow: 0 0 0 3px rgba(138,144,152,0.12);
+    }
+    select.form-field option { background: #0C0C0C; color: #F4F4F4; }
+
+    /* Scroll fade-in */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  transform 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up.delay-1 { transition-delay: 0.1s; }
+    .fade-up.delay-2 { transition-delay: 0.2s; }
+    .fade-up.delay-3 { transition-delay: 0.3s; }
+
+    /* Arrow link */
+    .arrow-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #C8C8C8;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transition: gap 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .arrow-link:hover { gap: 0.875rem; }
+    .arrow-link:focus-visible { outline: 2px solid #8A9098; outline-offset: 2px; border-radius: 1px; }
+  </style>
+</head>
+
+<body style="background: #0C0C0C; color: #F4F4F4; font-family: 'Open Sans', sans-serif; margin: 0;">
+
+  <!-- ════════════════════════════════════════
+       NAV — Mirein Midnight
+  ════════════════════════════════════════ -->
+  <nav id="navbar" style="
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(12,12,12,0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(138,144,152,0.14);
+    transition: background 0.3s ease, border-color 0.3s ease;
+  ">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px;">
+
+      <!-- Logo -->
+      <a href="#" style="display: flex; align-items: center; flex-shrink: 0; text-decoration: none;">
+        <img src="Mirein%20Logo.png" alt="Mirein Development" style="height: 46px; width: auto; display: block; mix-blend-mode: screen;">
+      </a>
+
+      <!-- Links -->
+      <div style="display: flex; align-items: center; gap: 2.25rem;">
+        <a href="#projects" class="nav-link" style="font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 500; color: rgba(244,244,244,0.7); text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em;">Projects</a>
+        <a href="#mission" class="nav-link" style="font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 500; color: rgba(244,244,244,0.7); text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em;">About</a>
+        <a href="#process" class="nav-link" style="font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 500; color: rgba(244,244,244,0.7); text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em;">Process</a>
+        <a href="#contact" class="nav-link" style="font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 500; color: rgba(244,244,244,0.7); text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em;">Contact</a>
+        <a href="#contact" class="btn-primary" style="
+          font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 600;
+          background: #C8C8C8; color: #0C0C0C;
+          padding: 0.625rem 1.5rem; border-radius: 2px;
+          text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em;
+          display: inline-block;
+          box-shadow: 0 2px 12px rgba(138,144,152,0.2);
+        ">Start a Project</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ════════════════════════════════════════
+       HERO — Full-viewport with Dithering Shader
+  ════════════════════════════════════════ -->
+  <section class="grain" style="
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center;
+    background: #0C0C0C;
+    overflow: hidden;
+    padding-top: 72px;
+  ">
+    <!-- Animated Dithering Shader Background -->
+    <div id="shader-bg" style="position: absolute; inset: 0; z-index: 0; pointer-events: none;"></div>
+
+    <!-- Bottom fade: shader → cream (creates fade into mission section) -->
+    <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 40%; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, transparent 0%, #F4F4F4 100%);"></div>
+
+    <!-- Decorative vertical steel rule left -->
+    <div style="position: absolute; left: 2.75rem; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, transparent 0%, rgba(138,144,152,0.2) 20%, rgba(138,144,152,0.2) 80%, transparent 100%); z-index: 2; pointer-events: none;"></div>
+
+    <!-- Hero content: two-column grid -->
+    <div style="position: relative; z-index: 3; max-width: 1280px; margin: 0 auto; padding: 5rem 4rem 5rem 5rem; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;">
+
+      <!-- LEFT: Text content -->
+      <div>
+        <!-- Eyebrow -->
+        <div style="display: flex; align-items: center; gap: 0.875rem; margin-bottom: 2rem;">
+          <div style="width: 28px; height: 1px; background: #8A9098;"></div>
+          <span style="font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 500; color: #8A9098; text-transform: uppercase; letter-spacing: 0.22em;">Mirein Development</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 style="
+          font-family: 'Rajdhani', sans-serif;
+          font-size: clamp(3rem, 5.5vw, 5.75rem);
+          font-weight: 700;
+          line-height: 1.06;
+          letter-spacing: -0.01em;
+          color: #F4F4F4;
+          margin: 0 0 1.75rem 0;
+          text-transform: uppercase;
+        ">
+          Precision Built,<br>
+          <em class="steel-text" style="font-style: normal;">Attainable</em><br>
+          Housing.
+        </h1>
+
+        <!-- Sub -->
+        <p style="
+          font-family: 'Open Sans', sans-serif;
+          font-size: 1.05rem; font-weight: 300;
+          color: rgba(244,244,244,0.58);
+          line-height: 1.8;
+          margin: 0 0 2.75rem 0;
+        ">
+          Quality that rivals luxury construction at prices that remain accessible. We build what others won't — in neighborhoods that need it most.
+        </p>
+
+        <!-- CTAs -->
+        <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+          <a href="#projects" class="btn-primary" style="
+            font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 600;
+            background: #C8C8C8; color: #0C0C0C;
+            padding: 1rem 2.25rem; border-radius: 2px;
+            text-decoration: none; text-transform: uppercase; letter-spacing: 0.13em;
+            display: inline-block;
+            box-shadow: 0 5px 22px rgba(138,144,152,0.2), 0 2px 8px rgba(0,0,0,0.3);
+          ">View Projects</a>
+          <a href="#mission" class="btn-outline" style="
+            font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 500;
+            color: rgba(244,244,244,0.75);
+            padding: 1rem 2.25rem; border-radius: 2px;
+            text-decoration: none; text-transform: uppercase; letter-spacing: 0.13em;
+            display: inline-block;
+            border: 1px solid rgba(138,144,152,0.35);
+          ">Our Mission</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Stats panel -->
+      <div style="display: flex; flex-direction: column; gap: 1px; border: 1px solid rgba(138,144,152,0.2); border-radius: 3px; overflow: hidden; box-shadow: 0 0 80px rgba(12,12,12,0.4), 0 20px 60px rgba(0,0,0,0.5);">
+
+        <!-- Top row -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr;">
+          <!-- Stat: Developments -->
+          <div style="padding: 2.75rem 2.25rem; background: rgba(255,255,255,0.03); border-right: 1px solid rgba(138,144,152,0.12); border-bottom: 1px solid rgba(138,144,152,0.12);">
+            <div class="steel-text" style="font-family: 'Rajdhani', sans-serif; font-size: 3.75rem; font-weight: 700; line-height: 1; text-transform: uppercase;">50+</div>
+            <div style="font-family: 'Montserrat', sans-serif; font-size: 0.65rem; font-weight: 500; color: rgba(244,244,244,0.4); text-transform: uppercase; letter-spacing: 0.18em; margin-top: 0.625rem;">Developments</div>
+          </div>
+          <!-- Stat: Units -->
+          <div style="padding: 2.75rem 2.25rem; background: rgba(138,144,152,0.05); border-bottom: 1px solid rgba(138,144,152,0.12);">
+            <div class="steel-text" style="font-family: 'Rajdhani', sans-serif; font-size: 3.75rem; font-weight: 700; line-height: 1; text-transform: uppercase;">4,200</div>
+            <div style="font-family: 'Montserrat', sans-serif; font-size: 0.65rem; font-weight: 500; color: rgba(244,244,244,0.4); text-transform: uppercase; letter-spacing: 0.18em; margin-top: 0.625rem;">Units Delivered</div>
+          </div>
+        </div>
+
+        <!-- Bottom row -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr;">
+          <!-- Stat: Years -->
+          <div style="padding: 2.75rem 2.25rem; background: rgba(138,144,152,0.05); border-right: 1px solid rgba(138,144,152,0.12);">
+            <div class="steel-text" style="font-family: 'Rajdhani', sans-serif; font-size: 3.75rem; font-weight: 700; line-height: 1; text-transform: uppercase;">15</div>
+            <div style="font-family: 'Montserrat', sans-serif; font-size: 0.65rem; font-weight: 500; color: rgba(244,244,244,0.4); text-transform: uppercase; letter-spacing: 0.18em; margin-top: 0.625rem;">Years of Impact</div>
+          </div>
+          <!-- Stat: States -->
+          <div style="padding: 2.75rem 2.25rem; background: rgba(255,255,255,0.03);">
+            <div class="steel-text" style="font-family: 'Rajdhani', sans-serif; font-size: 3.75rem; font-weight: 700; line-height: 1; text-transform: uppercase;">4</div>
+            <div style="font-family: 'Montserrat', sans-serif; font-size: 0.65rem; font-weight: 500; color: rgba(244,244,244,0.4); text-transform: uppercase; letter-spacing: 0.18em; margin-top: 0.625rem;">States &amp; Growing</div>
+          </div>
+        </div>
+
+        <!-- Brand tagline footer -->
+        <div style="padding: 1.5rem 2.25rem; background: rgba(138,144,152,0.08); border-top: 1px solid rgba(138,144,152,0.14); display: flex; align-items: center; gap: 1rem;">
+          <div style="width: 20px; height: 1px; background: rgba(138,144,152,0.5); flex-shrink: 0;"></div>
+          <span style="font-family: 'Open Sans', sans-serif; font-size: 0.9rem; font-style: italic; font-weight: 300; color: rgba(200,200,200,0.7);">Building what others won't.</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       MISSION
+  ════════════════════════════════════════ -->
+  <section id="mission" style="background: #F4F4F4; position: relative; overflow: hidden; padding: 8rem 2rem;">
+    <div style="position: absolute; top: -120px; right: -80px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(138,144,152,0.08) 0%, transparent 70%); pointer-events: none;"></div>
+
+    <div style="max-width: 1280px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;">
+
+        <!-- Left text -->
+        <div class="fade-up">
+          <div style="display: flex; align-items: center; gap: 0.875rem; margin-bottom: 1.5rem;">
+            <div style="width: 28px; height: 1px; background: #2A2A2A;"></div>
+            <span style="font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 500; color: #2A2A2A; text-transform: uppercase; letter-spacing: 0.22em;">Our Mission</span>
+          </div>
+
+          <h2 style="
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(2.375rem, 4vw, 3.625rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+            color: #1a1a1a;
+            margin: 0 0 1.625rem 0;
+            text-transform: uppercase;
+          ">
+            Attainable doesn't<br>mean <em style="font-style: italic; color: #8A9098; text-transform: none;">lesser.</em>
+          </h2>
+
+          <p style="font-family: 'Open Sans', sans-serif; font-size: 1rem; font-weight: 300; color: rgba(26,26,26,0.68); line-height: 1.8; margin: 0 0 1.25rem 0;">
+            Mirein Development has been involved in all aspects of real estate development for over 15 years. We provide precision-built, attainable housing to communities that need it most — delivering quality that rivals luxury construction at prices that remain accessible.
+          </p>
+          <p style="font-family: 'Open Sans', sans-serif; font-size: 1rem; font-weight: 300; color: rgba(26,26,26,0.68); line-height: 1.8; margin: 0 0 2.5rem 0;">
+            From site selection to final delivery, Mirein does the work others won't — in neighborhoods that need it most, with the quality every resident deserves.
+          </p>
+
+          <a href="#process" class="btn-primary" style="
+            font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 600;
+            background: #1a1a1a; color: #D8D8D8;
+            padding: 0.9rem 2rem; border-radius: 2px;
+            text-decoration: none; text-transform: uppercase; letter-spacing: 0.13em;
+            display: inline-block;
+            box-shadow: 0 4px 18px rgba(12,12,12,0.18);
+          ">Our Process</a>
+        </div>
+
+        <!-- Right: Pillars -->
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div class="pillar-card fade-up" style="
+            background: #0C0C0C; padding: 2rem 2.25rem;
+            border-radius: 3px; border-left: 3px solid #C8C8C8;
+            box-shadow: 0 6px 28px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.1);
+          ">
+            <div style="font-family: 'Rajdhani', sans-serif; font-size: 1.375rem; font-weight: 700; color: #C8C8C8; margin-bottom: 0.625rem; text-transform: uppercase; letter-spacing: 0.05em;">Precision</div>
+            <p style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.68); line-height: 1.75; margin: 0;">Every project is engineered with exacting standards — from site selection through final delivery. Quality is non-negotiable, regardless of price point.</p>
+          </div>
+          <div class="pillar-card fade-up delay-1" style="
+            background: #0C0C0C; padding: 2rem 2.25rem;
+            border-radius: 3px; border-left: 3px solid #8A9098;
+            box-shadow: 0 6px 28px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.1);
+          ">
+            <div style="font-family: 'Rajdhani', sans-serif; font-size: 1.375rem; font-weight: 700; color: #C8C8C8; margin-bottom: 0.625rem; text-transform: uppercase; letter-spacing: 0.05em;">Attainable</div>
+            <p style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.68); line-height: 1.75; margin: 0;">Affordable doesn't mean lesser. We make quality living attainable for families at every income level who deserve more than what's available.</p>
+          </div>
+          <div class="pillar-card fade-up delay-2" style="
+            background: #0C0C0C; padding: 2rem 2.25rem;
+            border-radius: 3px; border-left: 3px solid #5A6A7A;
+            box-shadow: 0 6px 28px rgba(0,0,0,0.14), 0 2px 6px rgba(0,0,0,0.1);
+          ">
+            <div style="font-family: 'Rajdhani', sans-serif; font-size: 1.375rem; font-weight: 700; color: #C8C8C8; margin-bottom: 0.625rem; text-transform: uppercase; letter-spacing: 0.05em;">Impact</div>
+            <p style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.68); line-height: 1.75; margin: 0;">We build in communities that need it most — transforming neighborhoods, creating lasting value, and delivering homes residents are proud to call their own.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       DEVELOPMENT PROJECTS
+  ════════════════════════════════════════ -->
+  <section id="projects" class="grain" style="position: relative; background: #0C0C0C; padding: 8rem 2rem; overflow: hidden;">
+    <div style="position: absolute; inset: 0; z-index: 0; pointer-events: none; background:
+      radial-gradient(ellipse 55% 60% at 100% 0%, rgba(138,144,152,0.1) 0%, transparent 55%),
+      radial-gradient(ellipse 40% 40% at 0% 100%, rgba(90,106,122,0.06) 0%, transparent 50%);
+    "></div>
+
+    <div style="position: relative; z-index: 2; max-width: 1280px; margin: 0 auto;">
+      <!-- Header row -->
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 4rem; flex-wrap: wrap; gap: 1.5rem;">
+        <div class="fade-up">
+          <div style="display: flex; align-items: center; gap: 0.875rem; margin-bottom: 1rem;">
+            <div style="width: 28px; height: 1px; background: #8A9098;"></div>
+            <span style="font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 500; color: #8A9098; text-transform: uppercase; letter-spacing: 0.22em;">Our Portfolio</span>
+          </div>
+          <h2 style="
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(2.25rem, 4vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.01em;
+            color: #F4F4F4;
+            margin: 0;
+            text-transform: uppercase;
+          ">Highlighted<br><em class="steel-text" style="font-style: normal;">Developments</em></h2>
+        </div>
+        <a href="#" class="btn-outline fade-up" style="
+          font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 500;
+          color: rgba(244,244,244,0.7);
+          padding: 0.75rem 1.625rem; border-radius: 2px;
+          text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em;
+          display: inline-block;
+          border: 1px solid rgba(138,144,152,0.28);
+          flex-shrink: 0; align-self: flex-end;
+        ">View All</a>
+      </div>
+
+      <!-- Cards -->
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+
+        <!-- Card 1: Meridian Heights -->
+        <div class="project-card fade-up" style="
+          background: #161616; border-radius: 3px; overflow: hidden;
+          box-shadow: 0 6px 36px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3);
+        ">
+          <div style="position: relative; height: 255px; overflow: hidden;">
+            <img src="https://placehold.co/700x450/1a2a1a/2a3a2a?text=Meridian+Heights" alt="Meridian Heights" style="width: 100%; height: 100%; object-fit: cover;">
+            <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,12,12,0.92) 0%, rgba(12,12,12,0.18) 50%, transparent 100%);"></div>
+            <div style="position: absolute; inset: 0; background: rgba(138,144,152,0.05); mix-blend-mode: multiply;"></div>
+            <div style="position: absolute; top: 1rem; right: 1rem; background: rgba(138,144,152,0.14); backdrop-filter: blur(8px); border: 1px solid rgba(138,144,152,0.32); border-radius: 2px; padding: 0.35rem 0.75rem;">
+              <span style="font-family: 'Montserrat', sans-serif; font-size: 0.62rem; font-weight: 600; color: #C8C8C8; text-transform: uppercase; letter-spacing: 0.14em;">Multifamily</span>
+            </div>
+          </div>
+          <div style="padding: 1.75rem 1.875rem;">
+            <div style="font-family: 'Montserrat', sans-serif; font-size: 0.62rem; font-weight: 500; color: #8A9098; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 0.5rem;">Texas · 240 Units</div>
+            <h3 style="font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; color: #F4F4F4; margin: 0 0 0.375rem 0; text-transform: uppercase; letter-spacing: 0.03em;">Meridian Heights</h3>
+            <p style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.62); line-height: 1.72; margin: 0 0 1.5rem 0;">Mixed-income multifamily community with premium finishes, resort-style amenities, and attainable pricing.</p>
+            <a href="#" class="arrow-link">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <!-- Card 2: Vantage Flats -->
+        <div class="project-card fade-up delay-1" style="
+          background: #161616; border-radius: 3px; overflow: hidden;
+          box-shadow: 0 6px 36px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3);
+        ">
+          <div style="position: relative; height: 255px; overflow: hidden;">
+            <img src="https://placehold.co/700x450/1a1a2a/2a2a3a?text=Vantage+Flats" alt="Vantage Flats" style="width: 100%; height: 100%; object-fit: cover;">
+            <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,12,12,0.92) 0%, rgba(12,12,12,0.18) 50%, transparent 100%);"></div>
+            <div style="position: absolute; inset: 0; background: rgba(138,144,152,0.05); mix-blend-mode: multiply;"></div>
+            <div style="position: absolute; top: 1rem; right: 1rem; background: rgba(138,144,152,0.14); backdrop-filter: blur(8px); border: 1px solid rgba(138,144,152,0.32); border-radius: 2px; padding: 0.35rem 0.75rem;">
+              <span style="font-family: 'Montserrat', sans-serif; font-size: 0.62rem; font-weight: 600; color: #C8C8C8; text-transform: uppercase; letter-spacing: 0.14em;">Multifamily</span>
+            </div>
+          </div>
+          <div style="padding: 1.75rem 1.875rem;">
+            <div style="font-family: 'Montserrat', sans-serif; font-size: 0.62rem; font-weight: 500; color: #8A9098; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 0.5rem;">Texas · 180 Units</div>
+            <h3 style="font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; color: #F4F4F4; margin: 0 0 0.375rem 0; text-transform: uppercase; letter-spacing: 0.03em;">Vantage Flats</h3>
+            <p style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.62); line-height: 1.72; margin: 0 0 1.5rem 0;">Urban-style apartments with in-unit laundry, co-working spaces, and direct transit access in a high-growth corridor.</p>
+            <a href="#" class="arrow-link">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <!-- Card 3: The Ironline -->
+        <div class="project-card fade-up delay-2" style="
+          background: #161616; border-radius: 3px; overflow: hidden;
+          box-shadow: 0 6px 36px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3);
+        ">
+          <div style="position: relative; height: 255px; overflow: hidden;">
+            <img src="https://placehold.co/700x450/1a2028/2a303a?text=The+Ironline" alt="The Ironline" style="width: 100%; height: 100%; object-fit: cover;">
+            <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,12,12,0.92) 0%, rgba(12,12,12,0.18) 50%, transparent 100%);"></div>
+            <div style="position: absolute; inset: 0; background: rgba(138,144,152,0.05); mix-blend-mode: multiply;"></div>
+            <div style="position: absolute; top: 1rem; right: 1rem; background: rgba(138,144,152,0.14); backdrop-filter: blur(8px); border: 1px solid rgba(138,144,152,0.32); border-radius: 2px; padding: 0.35rem 0.75rem;">
+              <span style="font-family: 'Montserrat', sans-serif; font-size: 0.62rem; font-weight: 600; color: #C8C8C8; text-transform: uppercase; letter-spacing: 0.14em;">Mixed-Use</span>
+            </div>
+          </div>
+          <div style="padding: 1.75rem 1.875rem;">
+            <div style="font-family: 'Montserrat', sans-serif; font-size: 0.62rem; font-weight: 500; color: #8A9098; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 0.5rem;">Texas · 120 Units + Retail</div>
+            <h3 style="font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; color: #F4F4F4; margin: 0 0 0.375rem 0; text-transform: uppercase; letter-spacing: 0.03em;">The Ironline</h3>
+            <p style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.62); line-height: 1.72; margin: 0 0 1.5rem 0;">Mixed-use development with ground-floor retail and workforce housing above — anchoring a revitalizing neighborhood.</p>
+            <a href="#" class="arrow-link">Learn More <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       OUR PROCESS
+  ════════════════════════════════════════ -->
+  <section id="process" style="background: #F4F4F4; padding: 8rem 2rem; position: relative; overflow: hidden;">
+    <div style="position: absolute; bottom: -90px; left: -70px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(138,144,152,0.08) 0%, transparent 70%); pointer-events: none;"></div>
+    <div style="position: absolute; top: -60px; right: 10%; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(90,106,122,0.07) 0%, transparent 70%); pointer-events: none;"></div>
+
+    <div style="max-width: 1280px; margin: 0 auto;">
+      <!-- Header -->
+      <div style="text-align: center; margin-bottom: 5rem;" class="fade-up">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 0.875rem; margin-bottom: 1rem;">
+          <div style="width: 28px; height: 1px; background: #2A2A2A;"></div>
+          <span style="font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 500; color: #2A2A2A; text-transform: uppercase; letter-spacing: 0.22em;">How We Build</span>
+          <div style="width: 28px; height: 1px; background: #2A2A2A;"></div>
+        </div>
+        <h2 style="
+          font-family: 'Rajdhani', sans-serif;
+          font-size: clamp(2.25rem, 4vw, 3.5rem);
+          font-weight: 700;
+          line-height: 1.1;
+          letter-spacing: -0.01em;
+          color: #1a1a1a;
+          margin: 0;
+          text-transform: uppercase;
+        ">From site selection<br>to final delivery.</h2>
+      </div>
+
+      <!-- Steps -->
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative;">
+        <!-- Connector line -->
+        <div style="position: absolute; top: 31px; left: calc(12.5% + 1rem); right: calc(12.5% + 1rem); height: 1px; background: linear-gradient(to right, #1a1a1a, #8A9098 50%, #1a1a1a); opacity: 0.2; pointer-events: none;"></div>
+
+        <!-- Step 1 -->
+        <div class="step-item fade-up" style="text-align: center; position: relative; z-index: 2;">
+          <div class="step-circle" style="width: 62px; height: 62px; border-radius: 50%; background: #0C0C0C; border: 2px solid #8A9098; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.625rem; box-shadow: 0 4px 20px rgba(12,12,12,0.2);">
+            <span style="font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; color: #C8C8C8;">01</span>
+          </div>
+          <h3 style="font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; color: #1a1a1a; margin: 0 0 0.75rem 0; text-transform: uppercase;">Site Selection</h3>
+          <p style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(26,26,26,0.62); line-height: 1.75; margin: 0;">We identify high-growth markets and underserved communities where quality attainable housing can transform neighborhoods.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-item fade-up delay-1" style="text-align: center; position: relative; z-index: 2;">
+          <div class="step-circle" style="width: 62px; height: 62px; border-radius: 50%; background: #0C0C0C; border: 2px solid #C8C8C8; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.625rem; box-shadow: 0 4px 20px rgba(138,144,152,0.15);">
+            <span style="font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; color: #C8C8C8;">02</span>
+          </div>
+          <h3 style="font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; color: #1a1a1a; margin: 0 0 0.75rem 0; text-transform: uppercase;">Design &amp; Planning</h3>
+          <p style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(26,26,26,0.62); line-height: 1.75; margin: 0;">Our team engineers every detail — precision layouts, premium materials, and efficient designs that maximize both quality and value.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-item fade-up delay-2" style="text-align: center; position: relative; z-index: 2;">
+          <div class="step-circle" style="width: 62px; height: 62px; border-radius: 50%; background: #0C0C0C; border: 2px solid #8A9098; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.625rem; box-shadow: 0 4px 20px rgba(12,12,12,0.2);">
+            <span style="font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; color: #C8C8C8;">03</span>
+          </div>
+          <h3 style="font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; color: #1a1a1a; margin: 0 0 0.75rem 0; text-transform: uppercase;">Build &amp; Execute</h3>
+          <p style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(26,26,26,0.62); line-height: 1.75; margin: 0;">Uncompromising construction standards with hands-on oversight at every phase — on time, on budget, without cutting corners.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-item fade-up delay-3" style="text-align: center; position: relative; z-index: 2;">
+          <div class="step-circle" style="width: 62px; height: 62px; border-radius: 50%; background: #2A2A2A; border: 2px solid #C8C8C8; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.625rem; box-shadow: 0 4px 22px rgba(12,12,12,0.4), 0 0 0 7px rgba(138,144,152,0.08);">
+            <span style="font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; color: #E8E8E8;">04</span>
+          </div>
+          <h3 style="font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; color: #1a1a1a; margin: 0 0 0.75rem 0; text-transform: uppercase;">Deliver &amp; Impact</h3>
+          <p style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(26,26,26,0.62); line-height: 1.75; margin: 0;">Homes delivered. Communities transformed. Families moved in. Lasting impact in neighborhoods that need it most.</p>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div style="text-align: center; margin-top: 4.5rem;">
+        <a href="#contact" class="btn-primary" style="
+          font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 600;
+          background: #1a1a1a; color: #D8D8D8;
+          padding: 1rem 2.5rem; border-radius: 2px;
+          text-decoration: none; text-transform: uppercase; letter-spacing: 0.13em;
+          display: inline-block;
+          box-shadow: 0 4px 20px rgba(12,12,12,0.18);
+        ">Partner With Us</a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       TESTIMONIALS
+  ════════════════════════════════════════ -->
+  <section class="grain" style="position: relative; background: #1a1a1a; padding: 8rem 2rem; overflow: hidden;">
+    <div style="position: absolute; inset: 0; pointer-events: none; z-index: 0; background:
+      radial-gradient(ellipse 65% 80% at 0% 55%, rgba(0,0,0,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse 45% 45% at 100% 5%, rgba(138,144,152,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 50% at 50% 100%, rgba(12,12,12,0.6) 0%, transparent 60%);
+    "></div>
+
+    <div style="position: relative; z-index: 2; max-width: 1280px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 4rem;" class="fade-up">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 0.875rem; margin-bottom: 1rem;">
+          <div style="width: 28px; height: 1px; background: rgba(138,144,152,0.55);"></div>
+          <span style="font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 500; color: rgba(200,200,200,0.75); text-transform: uppercase; letter-spacing: 0.22em;">Partner Stories</span>
+          <div style="width: 28px; height: 1px; background: rgba(138,144,152,0.55);"></div>
+        </div>
+        <h2 style="
+          font-family: 'Rajdhani', sans-serif;
+          font-size: clamp(2rem, 3.5vw, 3rem);
+          font-weight: 700;
+          line-height: 1.12;
+          letter-spacing: -0.01em;
+          color: #F4F4F4;
+          margin: 0;
+          text-transform: uppercase;
+        ">What our partners say.</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem;">
+
+        <!-- Quote 1 -->
+        <div class="testimonial-card fade-up" style="
+          background: rgba(0,0,0,0.22);
+          border: 1px solid rgba(138,144,152,0.2);
+          border-radius: 3px; padding: 2.5rem;
+          backdrop-filter: blur(10px);
+        ">
+          <div style="font-family: 'Open Sans', serif; font-size: 3rem; color: rgba(138,144,152,0.35); line-height: 1; margin-bottom: 1.25rem; user-select: none;">"</div>
+          <p style="font-family: 'Open Sans', sans-serif; font-size: 1.1rem; font-style: italic; font-weight: 300; color: #F4F4F4; line-height: 1.72; margin: 0 0 2rem 0;">Who we invest with is the most important decision we make — the Mirein team is as good as it gets. Precision engineering, attainable pricing, real impact.</p>
+          <div style="display: flex; align-items: center; gap: 0.875rem;">
+            <div style="width: 38px; height: 38px; border-radius: 50%; background: rgba(138,144,152,0.18); border: 1px solid rgba(138,144,152,0.28); flex-shrink: 0;"></div>
+            <div>
+              <div style="font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 500; color: #C8C8C8;">David M.</div>
+              <div style="font-family: 'Open Sans', sans-serif; font-size: 0.75rem; font-weight: 300; color: rgba(244,244,244,0.45);">Institutional Partner · 8 years</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quote 2 -->
+        <div class="testimonial-card fade-up delay-1" style="
+          background: rgba(0,0,0,0.22);
+          border: 1px solid rgba(138,144,152,0.2);
+          border-radius: 3px; padding: 2.5rem;
+          backdrop-filter: blur(10px);
+        ">
+          <div style="font-family: 'Open Sans', serif; font-size: 3rem; color: rgba(138,144,152,0.35); line-height: 1; margin-bottom: 1.25rem; user-select: none;">"</div>
+          <p style="font-family: 'Open Sans', sans-serif; font-size: 1.1rem; font-style: italic; font-weight: 300; color: #F4F4F4; line-height: 1.72; margin: 0 0 2rem 0;">The Mirein team has proven to be exceptional partners — responsive, knowledgeable, and genuinely aligned with our mission to deliver quality housing communities are proud of.</p>
+          <div style="display: flex; align-items: center; gap: 0.875rem;">
+            <div style="width: 38px; height: 38px; border-radius: 50%; background: rgba(138,144,152,0.18); border: 1px solid rgba(138,144,152,0.28); flex-shrink: 0;"></div>
+            <div>
+              <div style="font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 500; color: #C8C8C8;">Sarah K.</div>
+              <div style="font-family: 'Open Sans', sans-serif; font-size: 0.75rem; font-weight: 300; color: rgba(244,244,244,0.45);">Capital Partner · 5 years</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quote 3 -->
+        <div class="testimonial-card fade-up delay-2" style="
+          background: rgba(0,0,0,0.22);
+          border: 1px solid rgba(138,144,152,0.2);
+          border-radius: 3px; padding: 2.5rem;
+          backdrop-filter: blur(10px);
+        ">
+          <div style="font-family: 'Open Sans', serif; font-size: 3rem; color: rgba(138,144,152,0.35); line-height: 1; margin-bottom: 1.25rem; user-select: none;">"</div>
+          <p style="font-family: 'Open Sans', sans-serif; font-size: 1.1rem; font-style: italic; font-weight: 300; color: #F4F4F4; line-height: 1.72; margin: 0 0 2rem 0;">They identify underserved communities, apply precision engineering, and deliver homes residents are proud to call their own — at prices within reach. Rare to find that combination.</p>
+          <div style="display: flex; align-items: center; gap: 0.875rem;">
+            <div style="width: 38px; height: 38px; border-radius: 50%; background: rgba(138,144,152,0.18); border: 1px solid rgba(138,144,152,0.28); flex-shrink: 0;"></div>
+            <div>
+              <div style="font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 500; color: #C8C8C8;">James R.</div>
+              <div style="font-family: 'Open Sans', sans-serif; font-size: 0.75rem; font-weight: 300; color: rgba(244,244,244,0.45);">Municipal Partner · 3 years</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       CONTACT
+  ════════════════════════════════════════ -->
+  <section id="contact" class="grain" style="position: relative; background: #0C0C0C; padding: 8rem 2rem; overflow: hidden;">
+    <div style="position: absolute; inset: 0; pointer-events: none; z-index: 0; background:
+      radial-gradient(ellipse 65% 65% at 100% 100%, rgba(138,144,152,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse 35% 35% at 0% 0%, rgba(90,106,122,0.05) 0%, transparent 50%);
+    "></div>
+
+    <div style="position: relative; z-index: 2; max-width: 780px; margin: 0 auto;">
+      <div style="text-align: center; margin-bottom: 3.5rem;" class="fade-up">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 0.875rem; margin-bottom: 1rem;">
+          <div style="width: 28px; height: 1px; background: #8A9098;"></div>
+          <span style="font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 500; color: #8A9098; text-transform: uppercase; letter-spacing: 0.22em;">Build With Us</span>
+          <div style="width: 28px; height: 1px; background: #8A9098;"></div>
+        </div>
+        <h2 style="
+          font-family: 'Rajdhani', sans-serif;
+          font-size: clamp(2.25rem, 4vw, 3.5rem);
+          font-weight: 700;
+          line-height: 1.1;
+          letter-spacing: -0.01em;
+          color: #F4F4F4;
+          margin: 0 0 1.25rem 0;
+          text-transform: uppercase;
+        ">Ready to start<br>a project?</h2>
+        <p style="font-family: 'Open Sans', sans-serif; font-size: 1rem; font-weight: 300; color: rgba(244,244,244,0.55); line-height: 1.75; margin: 0;">Our team will help you explore partnership opportunities and guide you through every phase of development.</p>
+      </div>
+
+      <!-- Form -->
+      <form class="fade-up delay-1" style="display: flex; flex-direction: column; gap: 1.25rem;" onsubmit="return false;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+          <div>
+            <label style="font-family: 'Montserrat', sans-serif; font-size: 0.65rem; font-weight: 500; color: rgba(244,244,244,0.45); text-transform: uppercase; letter-spacing: 0.12em; display: block; margin-bottom: 0.5rem;">First Name</label>
+            <input type="text" class="form-field" placeholder="John" autocomplete="given-name">
+          </div>
+          <div>
+            <label style="font-family: 'Montserrat', sans-serif; font-size: 0.65rem; font-weight: 500; color: rgba(244,244,244,0.45); text-transform: uppercase; letter-spacing: 0.12em; display: block; margin-bottom: 0.5rem;">Last Name</label>
+            <input type="text" class="form-field" placeholder="Smith" autocomplete="family-name">
+          </div>
+        </div>
+        <div>
+          <label style="font-family: 'Montserrat', sans-serif; font-size: 0.65rem; font-weight: 500; color: rgba(244,244,244,0.45); text-transform: uppercase; letter-spacing: 0.12em; display: block; margin-bottom: 0.5rem;">Email Address</label>
+          <input type="email" class="form-field" placeholder="john@company.com" autocomplete="email">
+        </div>
+        <div>
+          <label style="font-family: 'Montserrat', sans-serif; font-size: 0.65rem; font-weight: 500; color: rgba(244,244,244,0.45); text-transform: uppercase; letter-spacing: 0.12em; display: block; margin-bottom: 0.5rem;">Partnership Type</label>
+          <select class="form-field" style="appearance: none; cursor: pointer; background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%228%22><path d=%22M0 0l6 8 6-8z%22 fill=%22rgba(138,144,152,0.6)%22/></svg>'); background-repeat: no-repeat; background-position: right 1rem center;">
+            <option value="">Select a type…</option>
+            <option>Capital / Investor</option>
+            <option>Municipal / Land Partner</option>
+            <option>General Contractor</option>
+            <option>Other — let's talk</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-family: 'Montserrat', sans-serif; font-size: 0.65rem; font-weight: 500; color: rgba(244,244,244,0.45); text-transform: uppercase; letter-spacing: 0.12em; display: block; margin-bottom: 0.5rem;">Message</label>
+          <textarea class="form-field" rows="4" placeholder="Tell us about your project or partnership opportunity…" style="resize: vertical;"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="
+          font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 600;
+          background: #C8C8C8; color: #0C0C0C;
+          padding: 1.05rem 2.5rem; border-radius: 2px;
+          border: none; cursor: pointer;
+          text-transform: uppercase; letter-spacing: 0.13em;
+          box-shadow: 0 5px 22px rgba(138,144,152,0.2);
+          margin-top: 0.375rem;
+        ">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       FOOTER — Mirein Midnight
+  ════════════════════════════════════════ -->
+  <footer style="background: #080808; border-top: 1px solid rgba(138,144,152,0.1); padding: 5rem 2rem 2.5rem;">
+    <div style="max-width: 1280px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem;">
+
+        <!-- Brand -->
+        <div>
+          <img src="Mirein%20Logo.png" alt="Mirein Development" style="height: 50px; width: auto; display: block; margin-bottom: 1.375rem; mix-blend-mode: screen;">
+          <p style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.4); line-height: 1.75; margin: 0 0 1.5rem 0; max-width: 270px;">Precision-crafted attainable housing that elevates neighborhoods — uncompromising standards, lasting community impact.</p>
+          <p style="font-family: 'Montserrat', sans-serif; font-size: 0.62rem; font-weight: 700; color: rgba(244,244,244,0.2); text-transform: uppercase; letter-spacing: 0.16em; margin: 0 0 1rem 0;">Precision · Attainable · Impact</p>
+          <p style="font-family: 'Open Sans', sans-serif; font-size: 0.8rem; font-weight: 300; color: rgba(244,244,244,0.3); line-height: 1.7; margin: 0;">
+            Texas · Oklahoma · Arkansas · Southeast
+          </p>
+        </div>
+
+        <!-- Projects -->
+        <div>
+          <h4 style="font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 600; color: #C8C8C8; text-transform: uppercase; letter-spacing: 0.16em; margin: 0 0 1.375rem 0;">Projects</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+            <li><a href="#" class="nav-link" style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.45); text-decoration: none;">Meridian Heights</a></li>
+            <li><a href="#" class="nav-link" style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.45); text-decoration: none;">Vantage Flats</a></li>
+            <li><a href="#" class="nav-link" style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.45); text-decoration: none;">The Ironline</a></li>
+            <li><a href="#" class="nav-link" style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.45); text-decoration: none;">All Projects →</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h4 style="font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 600; color: #C8C8C8; text-transform: uppercase; letter-spacing: 0.16em; margin: 0 0 1.375rem 0;">Company</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+            <li><a href="#mission" class="nav-link" style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.45); text-decoration: none;">About Us</a></li>
+            <li><a href="#process" class="nav-link" style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.45); text-decoration: none;">Our Process</a></li>
+            <li><a href="#" class="nav-link" style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.45); text-decoration: none;">Leadership</a></li>
+            <li><a href="#" class="nav-link" style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.45); text-decoration: none;">News</a></li>
+          </ul>
+        </div>
+
+        <!-- Build With Us -->
+        <div>
+          <h4 style="font-family: 'Montserrat', sans-serif; font-size: 0.68rem; font-weight: 600; color: #C8C8C8; text-transform: uppercase; letter-spacing: 0.16em; margin: 0 0 1.375rem 0;">Build With Us</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
+            <li><a href="#contact" class="nav-link" style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.45); text-decoration: none;">Contact Us</a></li>
+            <li><a href="#" class="nav-link" style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.45); text-decoration: none;">Partnerships</a></li>
+            <li><a href="#" class="nav-link" style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.45); text-decoration: none;">Investors</a></li>
+            <li><a href="#" class="nav-link" style="font-family: 'Open Sans', sans-serif; font-size: 0.875rem; font-weight: 300; color: rgba(244,244,244,0.45); text-decoration: none;">Careers</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div style="border-top: 1px solid rgba(138,144,152,0.08); padding-top: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+        <p style="font-family: 'Open Sans', sans-serif; font-size: 0.75rem; font-weight: 300; color: rgba(244,244,244,0.28); margin: 0;">© 2026 Mirein Development. All rights reserved.</p>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="#" class="nav-link" style="font-family: 'Open Sans', sans-serif; font-size: 0.75rem; font-weight: 300; color: rgba(244,244,244,0.28); text-decoration: none;">Privacy Policy</a>
+          <a href="#" class="nav-link" style="font-family: 'Open Sans', sans-serif; font-size: 0.75rem; font-weight: 300; color: rgba(244,244,244,0.28); text-decoration: none;">Terms of Use</a>
+          <a href="#" class="nav-link" style="font-family: 'Open Sans', sans-serif; font-size: 0.75rem; font-weight: 300; color: rgba(244,244,244,0.28); text-decoration: none;">Disclosures</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ════════════════════════════════════════
+       SCRIPTS
+  ════════════════════════════════════════ -->
+
+  <!-- Nav scroll darkening -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 24) {
+        navbar.style.background = 'rgba(8,8,8,0.98)';
+        navbar.style.borderBottomColor = 'rgba(138,144,152,0.22)';
+      } else {
+        navbar.style.background = 'rgba(12,12,12,0.96)';
+        navbar.style.borderBottomColor = 'rgba(138,144,152,0.14)';
+      }
+    }, { passive: true });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (id === '#') return;
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          const offset = 72;
+          const top = target.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Fade-up on scroll
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    fadeEls.forEach(el => io.observe(el));
+  </script>
+
+  <!-- Import map: single React copy shared with @paper-design/shaders-react -->
+  <script type="importmap">
+  {
+    "imports": {
+      "react": "https://esm.sh/react@18",
+      "react/": "https://esm.sh/react@18/",
+      "react-dom": "https://esm.sh/react-dom@18",
+      "react-dom/": "https://esm.sh/react-dom@18/",
+      "@paper-design/shaders-react": "https://esm.sh/@paper-design/shaders-react?external=react,react-dom",
+      "@paper-design/shaders": "https://esm.sh/@paper-design/shaders?external=react,react-dom"
+    }
+  }
+  </script>
+
+  <!-- Animated Dithering Shader -->
+  <script type="module">
+    import React from 'react';
+    import { createRoot } from 'react-dom/client';
+    import { Dithering } from '@paper-design/shaders-react';
+
+    const container = document.getElementById('shader-bg');
+    if (container) {
+      const root = createRoot(container);
+      root.render(
+        React.createElement(Dithering, {
+          style: { height: '100%', width: '100%' },
+          colorBack: '#00000000',
+          colorFront: '#EC4E02',
+          shape: 'warp',
+          type: '4x4',
+          speed: 0.2,
+          minPixelRatio: 1
+        })
+      );
+    }
+  </script>
+
+</body>
+</html>
